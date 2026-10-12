@@ -74,24 +74,21 @@
 
   .screens {
     display: flex;
+    flex-direction: column;
     gap: 16px;
-    justify-content: center;
-    flex-wrap: wrap;
     margin: 24px 0 0;
   }
-  .screens .placeholder {
-    width: 180px;
-    height: 320px;
-    background: #f5f5f5;
-    border: 1px dashed #ccc;
+  .screens img {
+    width: 100%;
+    height: auto;
     border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #999;
-    font-size: 13px;
-    text-align: center;
-    padding: 16px;
+    border: 1px solid #eee;
+    display: block;
+  }
+  .screens .caption {
+    font-size: 14px;
+    color: #666;
+    margin: 0 0 4px;
   }
 
   .steps { display: grid; gap: 24px; margin-top: 32px; }
@@ -215,7 +212,6 @@
     section { padding: 48px 0; }
     .includes, .price, .cta-final { padding: 24px 20px; }
     .btn { padding: 14px 24px; font-size: 16px; }
-    .screens .placeholder { width: 140px; height: 250px; }
   }
 </style>
 </head>
@@ -239,12 +235,18 @@
     <h2>Как выглядит диалог</h2>
     <p>Клиент выбирает услугу, дату и удобное время. Занятые слоты бот не показывает.</p>
     <div class="screens">
-      <!-- ЗАМЕНИТЬ: скриншот 1 — приветствие и выбор услуги -->
-      <div class="placeholder">Скриншот:<br>приветствие<br>и выбор услуги</div>
-      <!-- ЗАМЕНИТЬ: скриншот 2 — выбор даты и времени -->
-      <div class="placeholder">Скриншот:<br>выбор даты<br>и времени</div>
-      <!-- ЗАМЕНИТЬ: скриншот 3 — подтверждение записи -->
-      <div class="placeholder">Скриншот:<br>подтверждение<br>записи</div>
+      <figure>
+        <p class="caption">1. Бот начинает диалог и предлагает услуги</p>
+        <img src="screen-1.png" alt="Бот предлагает выбрать услугу: занятие с ребёнком или консультация для взрослого">
+      </figure>
+      <figure>
+        <p class="caption">2. Клиент выбирает свободную дату</p>
+        <img src="screen-2.png" alt="Бот показывает свободные даты на две недели вперёд">
+      </figure>
+      <figure>
+        <p class="caption">3. Бот подтверждает запись и передаёт данные специалисту</p>
+        <img src="screen-3.png" alt="Подтверждение записи с указанием услуги, даты, времени и контакта">
+      </figure>
     </div>
   </div>
 </section>
