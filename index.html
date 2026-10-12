@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Чат-боты для записи клиентов — приём заявок 24/7</title>
+<meta name="description" content="Чат-бот принимает записи клиентов круглосуточно: ночью, в выходные, когда вы заняты. Настройка под ключ для мастеров, специалистов и сервисов. Первым трём клиентам — специальные условия.">
+
+<!-- OG-теги для превью в Telegram и соцсетях -->
+<meta property="og:title" content="Чат-боты для записи клиентов — приём заявок 24/7">
+<meta property="og:description" content="Клиент пишет ночью — утром уже записан. Настройка под ключ, внедрение за 2–5 дней.">
+<meta property="og:type" content="website">
+<!-- ЗАМЕНИТЬ: og:image — ссылка на картинку превью 1200x630 -->
+<meta property="og:image" content="https://anadvor.github.io/botwork/og.png">
+<meta property="og:url" content="https://anadvor.github.io/botwork/">
+
+<!-- ЗАМЕНИТЬ: favicon -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🤖</text></svg>">
+
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    color: #1a1a1a;
+    background: #ffffff;
+  }
+  .container { max-width: 720px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 64px 0; }
+  h1 {
+    font-size: 40px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+  }
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.25;
+    margin-bottom: 16px;
+    letter-spacing: -0.3px;
+  }
+  h3 { font-size: 18px; margin-bottom: 6px; font-weight: 600; }
+  p { color: #333; margin-bottom: 16px; }
+  .muted { color: #666; font-size: 15px; }
+
+  .hero {
+    padding: 96px 0 72px;
+    background: linear-gradient(180deg, #fafafa 0%, #ffffff 100%);
+    border-bottom: 1px solid #eee;
+  }
+  .hero h1 { color: #0a0a0a; }
+  .hero .lead { font-size: 20px; color: #444; margin-bottom: 32px; }
+  .hero .meta { font-size: 14px; color: #888; margin-top: 16px; }
+
+  .btn {
+    display: inline-block;
+    padding: 16px 32px;
+    background: #2563eb;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 17px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+  }
+  .btn:hover { background: #1d4ed8; }
+  .btn:active { transform: translateY(1px); }
+  .btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+  .screens {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 24px 0 0;
+  }
+  .screens .placeholder {
+    width: 180px;
+    height: 320px;
+    background: #f5f5f5;
+    border: 1px dashed #ccc;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #999;
+    font-size: 13px;
+    text-align: center;
+    padding: 16px;
+  }
+
+  .steps { display: grid; gap: 24px; margin-top: 32px; }
+  .step { display: flex; gap: 20px; align-items: flex-start; }
+  .step-num {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: #eff6ff;
+    color: #2563eb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+  }
+  .step-body p { margin-bottom: 0; font-size: 16px; color: #555; }
+
+  .who {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-top: 24px;
+  }
+  .who-card {
+    padding: 16px 20px;
+    background: #f9f9f9;
+    border-radius: 10px;
+    font-weight: 500;
+    font-size: 16px;
+  }
+
+  .includes {
+    background: #f9f9f9;
+    border-radius: 16px;
+    padding: 32px;
+    margin-top: 24px;
+  }
+  .includes h3 { margin-bottom: 12px; font-size: 19px; }
+  .includes ul { list-style: none; }
+  .includes li {
+    padding-left: 28px;
+    position: relative;
+    margin-bottom: 10px;
+    color: #333;
+  }
+  .includes li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #2563eb;
+    font-weight: 700;
+  }
+
+  .price {
+    background: #f0f5ff;
+    border-radius: 16px;
+    padding: 32px;
+    margin-top: 24px;
+    border-left: 4px solid #2563eb;
+  }
+  .price p:last-child { margin-bottom: 0; }
+
+  .faq { margin-top: 24px; }
+  .faq details {
+    border-bottom: 1px solid #eee;
+    padding: 20px 0;
+  }
+  .faq details:first-of-type { border-top: 1px solid #eee; }
+  .faq summary {
+    font-weight: 600;
+    font-size: 17px;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    padding-right: 32px;
+  }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: 0;
+    font-size: 24px;
+    color: #2563eb;
+    font-weight: 400;
+    line-height: 1;
+  }
+  .faq details[open] summary::after { content: "−"; }
+  .faq details p { margin-top: 12px; color: #555; margin-bottom: 0; }
+
+  .cta-final {
+    background: #0a0a0a;
+    color: #fff;
+    border-radius: 16px;
+    padding: 48px 32px;
+    text-align: center;
+    margin-top: 48px;
+  }
+  .cta-final h2 { color: #fff; }
+  .cta-final p { color: #bbb; margin-bottom: 24px; }
+  .cta-final .btn { background: #2563eb; }
+  .cta-final .btn:hover { background: #3b82f6; }
+
+  footer {
+    padding: 40px 0;
+    border-top: 1px solid #eee;
+    text-align: center;
+    color: #888;
+    font-size: 14px;
+  }
+  footer a { color: #2563eb; text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+  footer p { color: #888; margin-bottom: 8px; }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 30px; }
+    h2 { font-size: 22px; }
+    .hero { padding: 64px 0 48px; }
+    section { padding: 48px 0; }
+    .includes, .price, .cta-final { padding: 24px 20px; }
+    .btn { padding: 14px 24px; font-size: 16px; }
+    .screens .placeholder { width: 140px; height: 250px; }
+  }
+</style>
+</head>
+<body>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <h1>Вы теряете записи, пока работаете с клиентами?</h1>
+    <p class="lead">Чат-бот принимает заявки круглосуточно — ночью, в выходные, когда вы заняты. Клиент не уходит к конкурентам, а вы получаете уведомление.</p>
+    <a href="https://t.me/vkizilov" class="btn">Обсудить проект в Telegram</a>
+    <p class="meta">Обычно отвечаю в течение часа</p>
+  </div>
+</section>
+
+<!-- EXAMPLE -->
+<section>
+  <div class="container">
+    <h2>Как выглядит диалог</h2>
+    <p>Клиент выбирает услугу, дату и удобное время. Занятые слоты бот не показывает.</p>
+    <div class="screens">
+      <!-- ЗАМЕНИТЬ: скриншот 1 — приветствие и выбор услуги -->
+      <div class="placeholder">Скриншот:<br>приветствие<br>и выбор услуги</div>
+      <!-- ЗАМЕНИТЬ: скриншот 2 — выбор даты и времени -->
+      <div class="placeholder">Скриншот:<br>выбор даты<br>и времени</div>
+      <!-- ЗАМЕНИТЬ: скриншот 3 — подтверждение записи -->
+      <div class="placeholder">Скриншот:<br>подтверждение<br>записи</div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section>
+  <div class="container">
+    <h2>Как это работает</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3>Клиент пишет в Telegram</h3>
+          <p>В любое время — днём, ночью, в выходные. Бот отвечает мгновенно.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3>Бот оформляет запись</h3>
+          <p>Собирает имя и контакт, показывает свободные слоты, подтверждает выбранное время.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3>Вы получаете уведомление</h3>
+          <p>В Telegram приходит сообщение с данными клиента и временем приёма. Запись уже в базе.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO -->
+<section>
+  <div class="container">
+    <h2>Кому подходит</h2>
+    <p>Всем, кто принимает клиентов по записи и работает с временными слотами.</p>
+    <div class="who">
+      <div class="who-card">Мастера маникюра</div>
+      <div class="who-card">Парикмахеры</div>
+      <div class="who-card">Массажисты</div>
+      <div class="who-card">Психологи</div>
+      <div class="who-card">Репетиторы</div>
+      <div class="who-card">Автосервисы</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT'S INCLUDED -->
+<section>
+  <div class="container">
+    <h2>Что входит в работу</h2>
+    <div class="includes">
+      <h3>Внедрение (разово)</h3>
+      <ul>
+        <li>Разбираем ваш процесс приёма и составляем сценарий бота</li>
+        <li>Настраиваем бота под ваши услуги, длительности и слоты</li>
+        <li>Подключаем уведомления — вам в Telegram</li>
+        <li>Тестируем на реальных сценариях</li>
+        <li>Запускаем и передаём вам доступ</li>
+      </ul>
+      <h3 style="margin-top: 24px;">Поддержка (ежемесячно)</h3>
+      <ul>
+        <li>Хостинг бота — работает 24/7, независимо от вашего компьютера</li>
+        <li>Поддержка: если что-то сломалось — мы узнаём и чиним</li>
+        <li>Изменения в сценарий до 2 раз в месяц (новые услуги, слоты, тексты)</li>
+        <li>Раз в месяц — короткий отчёт: сколько записей, сколько ночных</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRICE -->
+<section>
+  <div class="container">
+    <h2>Стоимость</h2>
+    <div class="price">
+      <p><strong>Зависит от сценария.</strong> У мастера маникюра и у автосервиса — разное количество услуг, разные длительности, разные потоки. Поэтому цену считаю после короткого разговора.</p>
+      <p><strong>Первым трём клиентам — специальные условия</strong> в обмен на право использовать результаты в маркетинге. Если вы готовы стать одним из первых — напишите, обсудим.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section>
+  <div class="container">
+    <h2>Частые вопросы</h2>
+    <div class="faq">
+      <details>
+        <summary>Что если клиент напишет что-то не по сценарию?</summary>
+        <p>Бот предлагает варианты кнопками, поэтому клиенту идет строго по шагам. В сценарии могут быть вопросы, на которые клиент отвечает текстом, но они не создают развилок.</p>
+      </details>
+      <details>
+        <summary>Что если бот не учтёт что-то важное?</summary>
+        <p>Задача бота - записать клиента на прием, когда это не может сделать человек. Как только запись сделана, специалист или администратор получит уведомление, и вы сможете поговорить с клиентом по-человечески.</p>
+      </details>
+      <details>
+        <summary>Где живёт бот? Что с данными клиентов?</summary>
+        <p>Бот работает на защищённом сервере и не зависит от вашего компьютера. Данные клиентов хранятся локально и не передаются третьим лицам. Персональные данные не отправляются в облачные ИИ — это принципиальная позиция. Соблюдаются все требования закона.</p>
+      </details>
+      <details>
+        <summary>Сколько времени занимает внедрение?</summary>
+        <p>От 2 до 5 дней — зависит от сложности сценария. Простого бота для записи можно запустить за пару дней.</p>
+      </details>
+      <details>
+        <summary>Что если бот перестанет работать?</summary>
+        <p>Мы следим за этим. Если что-то ломается — мы узнаём и чиним до того, как это заметят ваши клиенты. Вы не остаётесь один на один с проблемой.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="container">
+    <div class="cta-final">
+      <h2>Начнём с разговора</h2>
+      <p>Расскажите, как вы принимаете клиентов сейчас. Я скажу, что можно автоматизировать в первую очередь, и сколько это займёт.</p>
+      <a href="https://t.me/vkizilov" class="btn">Написать в Telegram</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>© 2026 Чат-боты для малого бизнеса</p>
+    <p><a href="https://t.me/vkizilov">@vkizilov</a> · <a href="privacy.html">Политика обработки персональных данных</a></p>
+    <p class="muted" style="font-size: 13px; margin-top: 12px;">Самозанятый Кизилов Валерий Валериевич, ИНН 505203294285</p>
+  </div>
+</footer>
+
+</body>
+</html>
